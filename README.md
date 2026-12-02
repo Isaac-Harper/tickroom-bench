@@ -148,14 +148,14 @@ Environment variables:
   Protection off is the better answer for this project**, because a bench should
   measure the public path.
 
-`tickroom` installs from the registry: `npm install tickroom@1.0.0`. It is
+`tickroom` installs from the registry: `pnpm add tickroom@1.0.0`. It is
 pinned exactly (`"tickroom": "1.0.0"`, no `^`) rather than left to float,
 because **1.0.0 is the release this rig now measures**, and every number under
 Results is a number about one stated version of the library. A caret would let
-the next `npm install` change the thing being measured with no diff in this
+the next `pnpm install` change the thing being measured with no diff in this
 repo to review, which for a bench is not a convenience but a silently invalid
 result. To pick up a later library version on purpose: bump the pin in
-`package.json`, run `npm install`, and work through `CHANGELOG.md` for what
+`package.json`, run `pnpm install`, and work through `CHANGELOG.md` for what
 changed. Runs A to G were measured on 0.3.x; see "The 1.0.0 migration" below
 for what moved and what the harness reads instead.
 
@@ -407,9 +407,9 @@ and it asks for an administrator password.
 ## Running locally
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env.local     # REDIS_URL and SESSION_SECRET
-npm run dev
+pnpm run dev
 ```
 
 **Neither `next dev` nor `next start` can serve the WebSocket upgrade.**
@@ -428,8 +428,8 @@ admission logic behind a plain `ws` server on a long-lived host.
 Gates:
 
 ```bash
-npx tsc --noEmit
-SESSION_SECRET=dummy npm run build
+pnpm exec tsc --noEmit
+SESSION_SECRET=dummy pnpm run build
 node bench/run.mjs --help
 node bench/paddle.mjs --help
 ```

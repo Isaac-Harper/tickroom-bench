@@ -15,6 +15,6 @@ import { requireSecret } from 'tickroom/server';
  * `next build` runs with `NODE_ENV=production` and route modules are evaluated
  * during the build, so a build with no `SESSION_SECRET` in the environment
  * fails here. That is the guard working. Set any value for a local build
- * (`SESSION_SECRET=dummy npm run build`) and a real one in the deployment.
+ * (`SESSION_SECRET=dummy pnpm run build`) and a real one in the deployment.
  */
 export const SESSION_SECRET: string = requireSecret('SESSION_SECRET');
